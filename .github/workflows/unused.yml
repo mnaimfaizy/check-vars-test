@@ -1,0 +1,14 @@
+name: unused
+# Only gives Dependabot something to update. It starts by hand only, and nobody starts it.
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  unused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - uses: actions/cache@v4
+        with:
+          path: nothing
+          key: nothing

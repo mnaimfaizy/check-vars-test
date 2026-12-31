@@ -1,0 +1,18 @@
+name: look
+# Which pull requests get the variables of the repository?
+on:
+  pull_request:
+    types: [opened]
+permissions: {}
+jobs:
+  look:
+    name: look
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - name: Look
+        env:
+          HAS_VARIABLE: ${{ vars.PROBE_ON == 'true' }}
+          SAME_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+          STARTED_BY: ${{ github.actor }}
+        run: echo "answer variable=$HAS_VARIABLE same-repository=$SAME_REPOSITORY by=$STARTED_BY"
